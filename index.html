@@ -1,0 +1,808 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NH Entertainment | Neeraj Haryanvi - Jagran & Bhajan Sandhya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0a10;
+      --bg-card: #1b111d;
+      --bg-card-alt: #241423;
+      --gold: #e5b84b;
+      --gold-light: #ffe08a;
+      --gold-deep: #b8861e;
+      --border-gold: rgba(229, 184, 75, 0.28);
+      --text-main: #fff8ee;
+      --text-muted: #cbb9c4;
+      --crimson: #8f142b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(168, 28, 54, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(229, 184, 75, 0.12), transparent 40%);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1c1104;
+      box-shadow: 0 8px 25px rgba(229, 184, 75, 0.28);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 12px 32px rgba(229, 184, 75, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(229, 184, 75, 0.12);
+      border-color: var(--gold);
+    }
+
+    /* Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 10, 16, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 184, 75, 0.16);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #b51936, #4c0c1b);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 16px;
+      box-shadow: 0 0 18px rgba(229, 184, 75, 0.25);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 18px;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .links a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1c1104;
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 46px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(229, 184, 75, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(181, 25, 54, 0.25);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.8vw, 52px);
+      line-height: 1.18;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--gold-light);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #2a1425, #140d16);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "ॐ";
+      position: absolute;
+      top: -16px;
+      right: 16px;
+      font-size: 110px;
+      color: rgba(229, 184, 75, 0.06);
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .diya-emblem {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffd56b, #b51936);
+      border: 2px solid var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      box-shadow: 0 0 32px rgba(229, 184, 75, 0.35);
+    }
+
+    .hero-card h3 {
+      font-size: 24px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .hero-card .subtitle {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .card-list {
+      list-style: none;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card-list li strong {
+      color: var(--gold-light);
+    }
+
+    /* Services Section */
+    .services-section {
+      background: rgba(20, 12, 22, 0.55);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: linear-gradient(155deg, var(--bg-card-alt), var(--bg-card));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(229, 184, 75, 0.14);
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 21px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .service-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      color: var(--gold-light);
+      margin: 10px 0 16px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: linear-gradient(155deg, #261423, #150d17);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 30px;
+      color: var(--gold-light);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .stat-box span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* YouTube Showcase Section */
+    .youtube-section {
+      background: linear-gradient(180deg, rgba(28, 18, 30, 0.4), rgba(14, 10, 16, 0.9));
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .yt-btn {
+      background: linear-gradient(135deg, #ff2a2a, #c40000);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(255, 0, 0, 0.28);
+    }
+
+    .yt-btn:hover {
+      box-shadow: 0 12px 30px rgba(255, 0, 0, 0.42);
+    }
+
+    .yt-channel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      background: linear-gradient(145deg, #271522, #140d16);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 36px 34px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .yt-channel-banner:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .yt-channel-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .yt-channel-icon {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff3b3b, #b30000);
+      border: 2px solid var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      color: #fff;
+      box-shadow: 0 0 28px rgba(255, 0, 0, 0.35);
+    }
+
+    .yt-channel-info h3 {
+      font-size: clamp(22px, 3vw, 28px);
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .yt-channel-handle {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .yt-channel-info p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    /* Booking Section */
+    .booking-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .booking-card,
+    .preview-card {
+      background: linear-gradient(155deg, #241423, #150d17);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 30px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 184, 75, 0.25);
+      background: rgba(14, 10, 16, 0.78);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .wa-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      font-size: 16px;
+      padding: 14px 24px;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
+    }
+
+    .preview-card h3 {
+      font-size: 20px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .preview-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .message-box {
+      background: rgba(14, 10, 16, 0.85);
+      border: 1px dashed var(--border-gold);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14px;
+      color: #f4eadc;
+      white-space: pre-line;
+      margin-bottom: 16px;
+      min-height: 175px;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(229, 184, 75, 0.16);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: #0a070c;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .about-grid,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .yt-channel-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 22px;
+      }
+
+      .yt-channel-left {
+        flex-direction: column;
+      }
+
+      .hero-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(18, 12, 21, 0.98);
+        border-bottom: 1px solid var(--border-gold);
+        padding: 20px;
+        gap: 16px;
+      }
+
+      .links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="wrap nav">
+      <a href="#home" class="brand">
+        <div class="brand-badge">NH</div>
+        <div class="brand-text">
+          <strong>NH Entertainment</strong>
+          <span>Neeraj Haryanvi • Bhakti & Jagran</span>
+        </div>
+      </a>
+
+      <div class="links" id="navLinks">
+        <a href="#home">होम (Home)</a>
+        <a href="#services">सेवाएँ (Services)</a>
+        <a href="#about">हमारे बारे में</a>
+        <a href="#videos">YouTube चैनल</a>
+        <a href="#booking">बुकिंग (Booking)</a>
+      </div>
+
+      <a class="btn nav-cta" href="#booking">अभी बुक करें</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-tag">🙏 जय माता दी • भक्तिमय संगीत संध्या</div>
+          <h1>भव्य <span>माता का जागरण</span>, चौकी एवं भजन संध्या</h1>
+          <p>
+            <strong>NH Entertainment (Neeraj Haryanvi)</strong> के साथ अपने घर, मंदिर या सामाजिक आयोजन को भक्ति और दिव्य संगीत से सराबोर करें। संपूर्ण भारत में लाइव भजन मंडली, झाँकी व आधुनिक साउंड व्यवस्था उपलब्ध।
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-gold">📅 कार्यक्रम बुक करें</a>
+            <a href="#videos" class="btn btn-outline">▶️ भजन वीडियो देखें</a>
+          </div>
+          <div class="hero-badges">
+            <span>✦ अनुभवी गायक एवं भजन मंडली</span>
+            <span>✦ लाइव झाँकी व दरबार सज्जा</span>
+            <span>✦ दिल्ली-NCR व संपूर्ण भारत</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="diya-emblem">🪔</div>
+          <h3>Neeraj Haryanvi</h3>
+          <div class="subtitle">Founder & Lead Devotional Singer • NH Entertainment</div>
+          <ul class="card-list">
+            <li><strong>कार्यक्रम:</strong> भगवती जागरण, माता की चौकी, खाटू श्याम संकीर्तन</li>
+            <li><strong>विशेष आकर्षण:</strong> भव्य दरबार, सजीव झाँकी, लाइव ऑर्केस्ट्रा</li>
+            <li><strong>सीधी बुकिंग:</strong> +91 92668 10070 (WhatsApp / Call)</li>
+          </ul>
+          <a href="#booking" class="btn btn-gold" style="width: 100%;">WhatsApp पर तुरंत बुकिंग करें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+      <div class="wrap">
+        <div class="section-title">
+          <span class="eyebrow">Our Devotional Services</span>
+          <h2>हमारी प्रमुख भक्ति सेवाएँ</h2>
+          <p>हर धार्मिक और पारिवारिक शुभ अवसर के लिए पारंपरिक और भव्य भक्ति प्रस्तुतियाँ।</p>
+        </div>
+
+        <div class="services">
+          <div class="service-card">
+            <div class="service-icon">🔱</div>
+            <h3>भगवती जागरण (Bhagwati Jagran)</h3>
+            <p>पूरी रात चलने वाला भव्य माता का जागरण, सुमधुर भेंटें, तारा रानी की कथा और मनमोहक सजीव झाँकियों के साथ।</p>
+            <a href="#booking" class="service-link" data-service="भगवती जागरण (Bhagwati Jagran)">इस सेवा के लिए बुक करें →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🪔</div>
+            <h3>माता की चौकी (Mata Ki Chowki)</h3>
+            <p>गृह प्रवेश, जन्मदिन, नवरात्रि व विशेष अवसरों पर 3 से 4 घंटे की भक्तिमय माता की चौकी एवं आरती।</p>
+            <a href="#booking" class="service-link" data-service="माता की चौकी (Mata Ki Chowki)">इस सेवा के लिए बुक करें →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🦚</div>
+            <h3>खाटू श्याम एवं बालाजी भजन संध्या</h3>
+            <p>बाबा खाटू श्याम संकीर्तन, सुंदरकांड पाठ और श्री बालाजी भजन संध्या के लिए विशेष संगीतमय प्रस्तुति।</p>
+            <a href="#booking" class="service-link" data-service="खाटू श्याम / बालाजी भजन संध्या">इस सेवा के लिए बुक करें →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🎶</div>
+            <h3>भव्य दरबार, लाइट एवं साउंड सेटअप</h3>
+            <p>आकर्षक फूलों व लाइटिंग वाला माता का दरबार, प्रोफेशनल साउंड सिस्टम और अनुभवी वादक कलाकारों की पूरी टीम।</p>
+            <a href="#booking" class="service-link" data-service="संपूर्ण दरबार एवं साउंड सेटअप">इस सेवा के लिए बुक करें →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-content">
+          <span class="eyebrow">About NH Entertainment</span>
+          <h2>भक्ति, सुर और श्रद्धा का संगम — Neeraj Haryanvi</h2>
+          <p>
+            <strong>NH Entertainment</strong> वर्षों
